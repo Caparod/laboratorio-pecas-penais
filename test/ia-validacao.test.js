@@ -165,7 +165,7 @@ assert.equal(validarCorrecao(correcaoTotalNormalizada).ok, true, 'a linha Total 
 assert.match(correcaoTotalNormalizada, /NOTA SUGERIDA: 4,00\/5/);
 
 const auditoriaFormatacao = { versao: 1, verificacoes: [
-  { codigo: 'papel_timbrado', rotulo: 'Papel timbrado oficial do NPJ/IESB', status: 'nao_conforme', detalhe: 'Cabeçalho e rodapé oficiais ausentes.', desconto: 0.15 },
+  { codigo: 'papel_timbrado', rotulo: 'Papel timbrado oficial do NPJ', status: 'nao_conforme', detalhe: 'Cabeçalho e rodapé oficiais ausentes.', desconto: 0.15 },
   { codigo: 'margens', rotulo: 'Margens oficiais', status: 'nao_verificavel', detalhe: 'Não foi possível medir.', desconto: 0 }
 ] };
 const correcaoComDescontoFormal = normalizarPenalidadesCorrecao(correcao, auditoriaFormatacao);
