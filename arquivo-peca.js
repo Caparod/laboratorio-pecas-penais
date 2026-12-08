@@ -96,7 +96,7 @@ const REGRAS_FORMATACAO_NPJ = Object.freeze({
   alinhamento: 'justificado',
   recuoPrimeiraLinhaCm: 2,
   paginacao: 'canto superior direito, a partir da segunda página',
-  papelTimbrado: 'Papel timbrado oficial do NPJ/IESB'
+  papelTimbrado: 'Papel timbrado oficial do NPJ'
 });
 
 function atributoXml(tag, nome) {
@@ -139,7 +139,7 @@ function auditarFormatacaoDocx(buf) {
 
   const temImagemCabecalho = /<(?:w:drawing|v:shape|w:pict)\b/i.test(cabecalhos);
   const temImagemRodape = /<(?:w:drawing|v:shape|w:pict)\b/i.test(rodapes);
-  verificacoes.push(verificacao('papel_timbrado', 'Papel timbrado oficial do NPJ/IESB', temImagemCabecalho && temImagemRodape ? 'conforme' : 'nao_conforme', temImagemCabecalho && temImagemRodape ? 'Foram identificados elementos gráficos no cabeçalho e no rodapé.' : 'Não foram identificados os elementos gráficos esperados simultaneamente no cabeçalho e no rodapé.', 0.15));
+  verificacoes.push(verificacao('papel_timbrado', 'Papel timbrado oficial do NPJ', temImagemCabecalho && temImagemRodape ? 'conforme' : 'nao_conforme', temImagemCabecalho && temImagemRodape ? 'Foram identificados elementos gráficos no cabeçalho e no rodapé.' : 'Não foram identificados os elementos gráficos esperados simultaneamente no cabeçalho e no rodapé.', 0.15));
 
   const fontes = Array.from((documento + '\n' + estilos).matchAll(/<w:rFonts\b[^>]*>/gi)).flatMap(m => ['ascii', 'hAnsi', 'cs', 'eastAsia'].map(a => atributoXml(m[0], a)).filter(Boolean));
   const temPtSans = fontes.some(f => /^pt\s*sans$/i.test(f.trim()));
@@ -181,7 +181,7 @@ function auditarFormatacaoDocx(buf) {
 
 function auditarFormatacaoNaoVerificavel(formato, motivo) {
   return resultadoAuditoria(formato, [
-    verificacao('papel_timbrado', 'Papel timbrado oficial do NPJ/IESB', 'nao_verificavel', motivo, 0.15),
+    verificacao('papel_timbrado', 'Papel timbrado oficial do NPJ', 'nao_verificavel', motivo, 0.15),
     verificacao('fonte', 'Fonte PT Sans e tamanhos 12/10', 'nao_verificavel', motivo, 0.10),
     verificacao('margens', 'Margens 3/3/2/2 cm', 'nao_verificavel', motivo, 0.10),
     verificacao('espacamento', 'Entrelinhas 1,15 e 6 pt antes/depois', 'nao_verificavel', motivo, 0.10),
@@ -204,7 +204,7 @@ function auditarFormatacaoPdf(dados) {
   const verificacoes = [];
   const comTimbrado = paginas.filter(p => Number(p.imagens || 0) >= 2).length;
   const papelOk = comTimbrado >= Math.max(1, Math.ceil(paginas.length * 0.75));
-  verificacoes.push(verificacao('papel_timbrado', 'Papel timbrado oficial do NPJ/IESB', papelOk ? 'conforme' : 'nao_conforme', papelOk ? 'Foram identificados elementos gráficos recorrentes de cabeçalho e rodapé.' : 'Não foram identificados elementos gráficos recorrentes de cabeçalho e rodapé na maioria das páginas.', 0.15));
+  verificacoes.push(verificacao('papel_timbrado', 'Papel timbrado oficial do NPJ', papelOk ? 'conforme' : 'nao_conforme', papelOk ? 'Foram identificados elementos gráficos recorrentes de cabeçalho e rodapé.' : 'Não foram identificados elementos gráficos recorrentes de cabeçalho e rodapé na maioria das páginas.', 0.15));
 
   const fontes = paginas.flatMap(p => p.fontes || []);
   const caracteres = fontes.reduce((s, f) => s + Math.max(0, Number(f.caracteres) || 0), 0);
